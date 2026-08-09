@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hello, world</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #12131a;
+    --panel: #1c1e2a;
+    --panel-edge: #2b2e40;
+    --paper: #edeef2;
+    --dim: #7d7f92;
+    --amber: #e8b84b;
+    --lavender: #9a9dff;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6vh 6vw 4vh;
+  }
+
+  /* faint grid texture, ambient not decorative */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--panel-edge) 1px, transparent 1px),
+      linear-gradient(90deg, var(--panel-edge) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 1;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 1.4rem;
+  }
+
+  .eyebrow span { color: var(--amber); }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    margin: 0 0 0.6rem;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .sub {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+    color: var(--dim);
+    max-width: 34rem;
+    text-align: center;
+    line-height: 1.55;
+    margin: 0 0 3.2rem;
+  }
+
+  /* --- terminal signature element --- */
+  .terminal {
+    position: relative;
+    z-index: 1;
+    width: min(640px, 100%);
+    background: var(--panel);
+    border: 1px solid var(--panel-edge);
+    border-radius: 10px;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--panel-edge);
+  }
+
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--panel-edge);
+  }
+
+  .terminal-title {
+    margin-left: 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--dim);
+  }
+
+  .terminal-lang {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--lavender);
+    transition: opacity 0.25s ease;
+  }
+
+  .terminal-body {
+    padding: 1.6rem 1.4rem 2rem;
+    min-height: 130px;
+  }
+
+  .code-line {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.02rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .code-line .kw { color: var(--lavender); }
+  .code-line .str { color: var(--amber); }
+  .code-line .cursor {
+    display: inline-block;
+    width: 0.55ch;
+    background: var(--amber);
+    margin-left: 1px;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .terminal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1.4rem;
+    border-top: 1px solid var(--panel-edge);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 2px;
+    background: var(--panel-edge);
+    margin: 0 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--amber);
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.76rem;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  footer a {
+    color: var(--lavender);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  footer a:hover { border-bottom-color: var(--lavender); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    .progress-fill { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <p class="eyebrow">first program <span>&middot;</span> every language starts here</p>
+  <h1>Hello, <em>World.</em></h1>
+  <p class="sub">The line every programmer types before they've typed anything real. Same greeting, one syntax at a time.</p>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <span class="terminal-title">hello-world</span>
+      <span class="terminal-lang" id="langLabel">python</span>
+    </div>
+    <div class="terminal-body">
+      <div class="code-line" id="codeLine"></div>
+    </div>
+    <div class="terminal-footer">
+      <span id="counter">01 / 12</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span>ctrl+c to stop reading</span>
+    </div>
+  </div>
+
+  <footer>
+    built by <a href="https://github.com/premsj568-ui" target="_blank" rel="noopener">premsj568-ui</a> &middot; a repo that had to exist eventually
+  </footer>
+
+<script>
+  const snippets = [
+    { lang: "python",     html: '<span class="kw">print</span>(<span class="str">"Hello, World!"</span>)' },
+    { lang: "javascript", html: '<span class="kw">console</span>.log(<span class="str">"Hello, World!"</span>);' },
+    { lang: "c",          html: '<span class="kw">printf</span>(<span class="str">"Hello, World!\\n"</span>);' },
+    { lang: "java",       html: '<span class="kw">System.out.println</span>(<span class="str">"Hello, World!"</span>);' },
+    { lang: "ruby",       html: '<span class="kw">puts</span> <span class="str">"Hello, World!"</span>' },
+    { lang: "go",         html: '<span class="kw">fmt.Println</span>(<span class="str">"Hello, World!"</span>)' },
+    { lang: "rust",       html: '<span class="kw">println!</span>(<span class="str">"Hello, World!"</span>);' },
+    { lang: "swift",      html: '<span class="kw">print</span>(<span class="str">"Hello, World!"</span>)' },
+    { lang: "php",        html: '<span class="kw">echo</span> <span class="str">"Hello, World!"</span>;' },
+    { lang: "bash",       html: '<span class="kw">echo</span> <span class="str">"Hello, World!"</span>' },
+    { lang: "sql",        html: '<span class="kw">SELECT</span> <span class="str">\'Hello, World!\'</span>;' },
+    { lang: "html",       html: '&lt;<span class="kw">h1</span>&gt;<span class="str">Hello, World!</span>&lt;/<span class="kw">h1</span>&gt;' },
+  ];
+
+  const codeLine = document.getElementById('codeLine');
+  const langLabel = document.getElementById('langLabel');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+
+  let i = 0;
+  const DURATION = 2600;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function render() {
+    const item = snippets[i];
+    langLabel.style.opacity = 0;
+    setTimeout(() => {
+      codeLine.innerHTML = item.html + '<span class="cursor">&nbsp;</span>';
+      langLabel.textContent = item.lang;
+      langLabel.style.opacity = 1;
+      counter.textContent = pad(i + 1) + ' / ' + pad(snippets.length);
+    }, 120);
+
+    progressFill.style.transition = 'none';
+    progressFill.style.width = '0%';
+    requestAnimationFrame(() => {
+      progressFill.style.transition = `width ${DURATION}ms linear`;
+      progressFill.style.width = '100%';
+    });
+
+    i = (i + 1) % snippets.length;
+  }
+
+  render();
+  setInterval(render, DURATION);
+</script>
+
+</body>
+</html>
